@@ -1,9 +1,8 @@
-import locust
-from locust import HttpUser, TaskSet, task, between
+from locust import HttpUser, task, between
 
-class UserBehavior(TaskSet):
+class TodoBehavior(HttpUser):
     wait_time = between(1, 3)
-    url = "http://localhost:8000"
+    host = "http://localhost:8000"
 
     @task(1)
     def index(self):
