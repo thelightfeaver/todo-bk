@@ -36,8 +36,7 @@ def update_todo_item(item_id: uuid.UUID, todo_item: TodoBaseIn):
         session.add(existing_item)
         session.commit()
         session.refresh(existing_item)
-        return existing_item
-    
+        return existing_item 
 
 def delete_todo_item(item_id: uuid.UUID):
     with next(get_session()) as session:
