@@ -4,16 +4,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from .database import init_db
 from .routers import todo as todo_router
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
     yield
 
+
 app = FastAPI(
     title="Database API",
     description="An API to interact with the database.",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -28,6 +30,7 @@ app.add_middleware(
 )
 
 app.include_router(todo_router.router)
+
 
 @app.get("/")
 def root():

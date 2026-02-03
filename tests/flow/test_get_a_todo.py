@@ -1,11 +1,9 @@
 import requests
 
+
 def test_get_a_todo(url):
     # First, create a new todo item to ensure there is something to get
-    todo_data = {
-        "title": "Test Todo",
-        "description": "This is a test todo item."
-    }
+    todo_data = {"title": "Test Todo", "description": "This is a test todo item."}
     create_response = requests.post(f"{url}/todo/", json=todo_data)
     assert create_response.status_code == 200
     created_todo = create_response.json()["data"]

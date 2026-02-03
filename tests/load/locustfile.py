@@ -1,5 +1,6 @@
 from locust import HttpUser, task, between
 
+
 class TodoBehavior(HttpUser):
     wait_time = between(1, 3)
     host = "http://localhost:8000"

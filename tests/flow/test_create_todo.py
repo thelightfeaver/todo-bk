@@ -1,5 +1,6 @@
 import requests
 
+
 def test_create_todo(url):
     model = "/todo/"
     payload = {
